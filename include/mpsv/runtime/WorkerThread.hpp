@@ -68,7 +68,7 @@ class WorkerThread {
             m_stopWorkerThread = true;
             m_eventLeaveStandby.Notify();
 
-            // Wait until thread terminates and terminate solver
+            // wait until thread terminates and terminate solver
             if (m_workerThread.joinable()) {
                 m_workerThread.join();
             }
