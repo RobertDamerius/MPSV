@@ -21,7 +21,7 @@ class OnlinePlannerInput {
         std::array<double, 12U> initialStateAndInput{};                // Initial state and input given as {x,y,psi,u,v,r,X,Y,N,Xc,Yc,Nc}.
         std::array<double, 3U> finalPose{};                            // The final pose given as {x,y,psi}.
         std::array<double, 3U> samplingBoxCenterPose{};                // Center pose of the sampling box given as {x,y,psi}. The angle indicates the orientation of the box.
-        std::array<double, 2U> samplingBoxDimension{};                 // Dimension of the sampling box along major and minor axes of the box.
+        std::array<double, 2U> samplingBoxDimension{};                 // Positive dimensions (> 0) of the sampling box along major and minor axes.
         std::vector<mpsv::geometry::StaticObstacle> staticObstacles;   // List of static obstacles, where each vertex is given as {x,y}.
 
         /**
@@ -71,7 +71,9 @@ class OnlinePlannerInput {
                   std::isfinite(samplingBoxCenterPose[2U])))
                 return error_code::INPUT_SAMPLING_BOX_CENTER_POSE;
             if (!(std::isfinite(samplingBoxDimension[0U]) &&
-                  std::isfinite(samplingBoxDimension[1U])))
+                  std::isfinite(samplingBoxDimension[1U]) &&
+                  (samplingBoxDimension[0U] > 0.0) &&
+                  (samplingBoxDimension[1U] > 0.0)))
                 return error_code::INPUT_SAMPLING_BOX_DIMENSION;
             mpsv::geometry::OrientedBox box;
             box.Create(samplingBoxCenterPose, samplingBoxDimension);

@@ -22,7 +22,7 @@ enum class error_code : std::uint8_t {
     INPUT_INITIAL_PATH                                    = 6U,    // initialPath is not finite.
     INPUT_FINAL_POSE                                      = 7U,    // finalPose is not finite.
     INPUT_SAMPLING_BOX_CENTER_POSE                        = 8U,    // samplingBoxCenterPose is not finite.
-    INPUT_SAMPLING_BOX_DIMENSION                          = 9U,    // samplingBoxDimension is not finite.
+    INPUT_SAMPLING_BOX_DIMENSION                          = 9U,    // samplingBoxDimension is not finite or contains a non-positive value.
     INPUT_INITIAL_POSE_NOT_INSIDE_SAMPLING_BOX            = 10U,   // initalPose is not inside the sampling box.
     INPUT_INITIAL_STATE_NOT_INSIDE_SAMPLING_BOX           = 11U,   // initialStateAndInput is not inside the sampling box.
     INPUT_FINAL_POSE_NOT_INSIDE_SAMPLING_BOX              = 12U,   // finalPose is not inside the sampling box.

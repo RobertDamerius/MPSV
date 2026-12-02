@@ -38,7 +38,7 @@ struct __attribute__((packed)) serialization_path_planner_input {
     std::array<double, 3U> finalPose;                                       // Final pose given as {x,y,psi}.
     std::array<double, 2U> originOldToNew;                                  // Translation between two consecutive problems. If the origin of the previous problem is different to the origin of the new problem, then the tree must be transformed during a warm start. This vector specifies the position of the new origin with respect to the old origin (vector from old origin to new origin).
     std::array<double, 3U> samplingBoxCenterPose;                           // Center pose of the sampling box given as {x,y,psi}. The angle indicates the orientation of the box.
-    std::array<double, 2U> samplingBoxDimension;                            // Dimension of the sampling box along major and minor axes of the box.
+    std::array<double, 2U> samplingBoxDimension;                            // Positive dimensions (> 0) of the sampling box along major and minor axes.
     std::array<std::array<float, 2U>, 8000U> verticesStaticObstacles;       // Vertex data of the static obstacles. Multiple convex polygons are separated by non-finite vertices.
 };
 

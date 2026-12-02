@@ -82,7 +82,7 @@
       <tr><td><code>finalPose</code></td><td><code>double [3]</code></td><td>Final pose, given as <code>{x, y, psi}</code>.</td></tr>
       <tr><td><code>originOldToNew</code></td><td><code>double [2]</code></td><td>Translation between two consecutive planning problems. If the origin of the new problem differs from the origin of the previous problem, the tree must be transformed for a warm start. This vector specifies the position of the new origin with respect to the old origin (vector from the old origin to the new origin).</td></tr>
       <tr><td><code>samplingBoxCenterPose</code></td><td><code>double [3]</code></td><td>Center pose of the sampling box, given as <code>{x, y, psi}</code>. The angle specifies the orientation of the box.</td></tr>
-      <tr><td><code>samplingBoxDimension</code></td><td><code>double [2]</code></td><td>Dimensions of the sampling box along its major and minor axes.</td></tr>
+      <tr><td><code>samplingBoxDimension</code></td><td><code>double [2]</code></td><td>Positive dimensions (&gt; 0) of the sampling box along its major and minor axes.</td></tr>
       <tr><td><code>verticesStaticObstacles</code></td><td><code>float [2][8000]</code></td><td>Vertex data of the static obstacles. Multiple convex polygons are separated by non-finite vertices.</td></tr>
     </tbody>
   </table>

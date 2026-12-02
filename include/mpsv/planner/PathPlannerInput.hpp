@@ -20,7 +20,7 @@ class PathPlannerInput {
         std::array<double, 3U> finalPose{};                            // Final pose given as {x,y,psi}. The final pose MUST be inside the sampling box defined by @ref samplingBoxCenterPose and @ref samplingBoxDimension.
         std::array<double, 2U> originOldToNew{};                       // Translation between two consecutive problems. If the origin of the previous problem is different to the origin of the new problem, then the tree must be transformed during a warm start. This vector specifies the position of the new origin with respect to the old origin (vector from old origin to new origin).
         std::array<double, 3U> samplingBoxCenterPose{};                // Center pose of the sampling box given as {x,y,psi}. The angle indicates the orientation of the box.
-        std::array<double, 2U> samplingBoxDimension{};                 // Dimension of the sampling box along major and minor axes of the box.
+        std::array<double, 2U> samplingBoxDimension{};                 // Positive dimensions (> 0) of the sampling box along major and minor axes.
         std::vector<mpsv::geometry::StaticObstacle> staticObstacles;   // List of static obstacles, where each vertex is given as {x,y}.
 
         /**
@@ -44,7 +44,9 @@ class PathPlannerInput {
                   std::isfinite(samplingBoxCenterPose[2U])))
                 return error_code::INPUT_SAMPLING_BOX_CENTER_POSE;
             if (!(std::isfinite(samplingBoxDimension[0U]) &&
-                  std::isfinite(samplingBoxDimension[1U])))
+                  std::isfinite(samplingBoxDimension[1U]) &&
+                  (samplingBoxDimension[0U] > 0.0) &&
+                  (samplingBoxDimension[1U] > 0.0)))
                 return error_code::INPUT_SAMPLING_BOX_DIMENSION;
             mpsv::geometry::OrientedBox box;
             box.Create(samplingBoxCenterPose, samplingBoxDimension);

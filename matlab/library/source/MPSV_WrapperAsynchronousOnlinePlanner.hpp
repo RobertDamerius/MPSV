@@ -20,7 +20,7 @@ struct __attribute__((packed)) serialization_asynchronous_online_planner_input {
     std::array<double, 12U> initialStateAndInput;
     std::array<double, 3U> finalPose;
     std::array<double, 3U> samplingBoxCenterPose;
-    std::array<double, 2U> samplingBoxDimension;
+    std::array<double, 2U> samplingBoxDimension; // Positive dimensions (> 0) along the major and minor axes.
     std::array<std::array<float, 2U>, 8000U> verticesStaticObstacles;
 };
 
