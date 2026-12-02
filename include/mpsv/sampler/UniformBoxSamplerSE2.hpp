@@ -28,7 +28,7 @@ class UniformBoxSamplerSE2 {
         }
 
         /**
-         * @brief Set the size of the uniform box sampler. The dimension MUST NOT be zero!
+         * @brief Set the size of the uniform box sampler. The dimension MUST NOT be zero! Internally, the dimension is clamped to a minimum of 1.0e-6.
          * @param[in] box A valid oriented box with non-zero dimension.
          */
         void SetSize(const mpsv::geometry::OrientedBox& box) noexcept {

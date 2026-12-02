@@ -30,14 +30,21 @@ template <class Targ> class LookUpTable2DScalar: public mpsv::structures::LookUp
             static_assert(mpsv::is_vec2<Tpoint1>::value, "Argument {p1} must be of type std::array<double,N> with N >= 2!");
 
             // Convert to index position ({0,0} indicates origin of lower-left corner of LUT data cell (lut[0]), {0.5,0.5} would be the center of the lower-left cell, all data corresponds to the center of a cell)
-            std::array<double, 2U> iPos0 = this->ConvertToLUTPosition(p0) / this->m_res;
-            std::array<double, 2U> iPos1 = this->ConvertToLUTPosition(p1) / this->m_res;
+            std::array<double, 2U> iPos0 = this->ConvertToLUTPosition(p0);
+            std::array<double, 2U> iPos1 = this->ConvertToLUTPosition(p1);
+            iPos0[0U] /= this->m_res;
+            iPos0[1U] /= this->m_res;
+            iPos1[0U] /= this->m_res;
+            iPos1[1U] /= this->m_res;
 
             // The center of the cell indicates the data, transform index position to the center such that all corners of the new grid cell correspond to true data points
             iPos0[0U] -= 0.5;
             iPos0[1U] -= 0.5;
             iPos1[0U] -= 0.5;
             iPos1[1U] -= 0.5;
+            if (!this->ClipLineToLUT(iPos0, iPos1)) {
+                return 0.0;
+            }
 
             // Flooring the fractional index position (iPos) gives the true index
             std::int32_t ix0{static_cast<std::int32_t>(std::floor(iPos0[0U]))};

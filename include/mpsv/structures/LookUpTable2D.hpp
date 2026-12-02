@@ -113,9 +113,17 @@ template <class Targ, class Tdata> class LookUpTable2D {
          */
         template <class Tposition> [[nodiscard]] Tdata GetValueAtPosition(const Tposition& position) const noexcept {
             static_assert(mpsv::is_vec2<Tposition>::value, "Argument {position} must be of type std::array<double,N> with N >= 2!");
+            if ((m_numX <= 0) || (m_numY <= 0)) {
+                return Tdata{0.0};
+            }
 
             // Convert to index position ({0,0} indicates origin of lower-left corner of LUT data cell (lut[0]), {0.5,0.5} would be the center of the lower-left cell, all data corresponds to the center of a cell)
-            std::array<double, 2U> indexPosition = ConvertToLUTPosition(position) / m_res;
+            std::array<double, 2U> indexPosition = ConvertToLUTPosition(position);
+            indexPosition[0U] /= m_res;
+            indexPosition[1U] /= m_res;
+            if (!IsIndexPositionSafe(indexPosition)) {
+                return Tdata{0.0};
+            }
 
             // Floor down to lower-left position of a cell to obtain indices and ensure them to be in a valid range: ix in [0 ... numX), iy in [0 ... numY)
             std::int32_t ix{std::clamp(static_cast<std::int32_t>(std::floor(indexPosition[0U])), 0, m_numX - 1)};
@@ -131,6 +139,9 @@ template <class Targ, class Tdata> class LookUpTable2D {
          */
         template <class Tposition> [[nodiscard]] Tdata GetLinearInterpolatedValueAtPosition(const Tposition& position) const noexcept {
             static_assert(mpsv::is_vec2<Tposition>::value, "Argument {position} must be of type std::array<double,N> with N >= 2!");
+            if ((m_numX <= 0) || (m_numY <= 0)) {
+                return Tdata{0.0};
+            }
 
             // Convert to index position ({0,0} indicates origin of lower-left corner of LUT data cell (lut[0]), {0.5,0.5} would be the center of the lower-left cell, all data corresponds to the center of a cell)
             std::array<double, 2U> indexPosition = ConvertToLUTPosition(position);
@@ -140,6 +151,9 @@ template <class Targ, class Tdata> class LookUpTable2D {
             // The center of the cell indicates the data, transform index position to the center such that all corners of the new grid cell correspond to true data points
             indexPosition[0U] -= 0.5;
             indexPosition[1U] -= 0.5;
+            if (!IsIndexPositionSafe(indexPosition)) {
+                return Tdata{0.0};
+            }
 
             // Get lower left corner index (ix0,iy0) and upper right corner index (ix1,iy1)
             // Clamp those indices to the valid range of the lut: ix* in [0 ... numX), iy* in [0 ... numY)
@@ -185,6 +199,9 @@ template <class Targ, class Tdata> class LookUpTable2D {
             std::array<double, 2U> iPos1 = ConvertToLUTPosition(p1);
             iPos1[0U] /= m_res;
             iPos1[1U] /= m_res;
+            if (!ClipLineToLUT(iPos0, iPos1)) {
+                return Tdata{0.0};
+            }
 
             // Flooring the fractional index position (iPos) gives the true index
             std::int32_t ix0{static_cast<std::int32_t>(std::floor(iPos0[0U]))};
@@ -270,6 +287,54 @@ template <class Targ, class Tdata> class LookUpTable2D {
         std::int32_t m_numX{0};                        // Number of grid cells in X (longitudinal) direction.
         std::int32_t m_numY{0};                        // Number of grid cells in Y (lateral) direction.
         std::vector<Tdata> m_lut{Tdata{0.0}};          // Table data that also contains a zero-border (index = ix*numY + iy). ix and iy indicate the lower-left index position of the cell, however, the actual data of that cell has been evaluated for the center of the cell.
+
+        /**
+         * @brief Check whether an index position leaves headroom for integer conversion and interpolation neighbors.
+         */
+        [[nodiscard]] bool IsIndexPositionSafe(const std::array<double, 2U>& position) const noexcept {
+            constexpr double minIndex{static_cast<double>(std::numeric_limits<std::int32_t>::min()) + 1.0};
+            constexpr double maxIndex{static_cast<double>(std::numeric_limits<std::int32_t>::max()) - 1.0};
+            return std::isfinite(position[0U]) && std::isfinite(position[1U]) &&
+                   (position[0U] >= minIndex) && (position[0U] <= maxIndex) &&
+                   (position[1U] >= minIndex) && (position[1U] <= maxIndex);
+        }
+
+        /**
+         * @brief Clip a safe index-space line segment to the lookup table bounds.
+         */
+        [[nodiscard]] bool ClipLineToLUT(std::array<double, 2U>& p0, std::array<double, 2U>& p1) const noexcept {
+            if ((m_numX <= 0) || (m_numY <= 0) || !IsIndexPositionSafe(p0) || !IsIndexPositionSafe(p1)) {
+                return false;
+            }
+
+            const std::array<double, 2U> direction{p1[0U] - p0[0U], p1[1U] - p0[1U]};
+            double tMin{0.0};
+            double tMax{1.0};
+            const std::array<double, 2U> upperBound{static_cast<double>(m_numX), static_cast<double>(m_numY)};
+            for (std::size_t axis{0U}; axis < 2U; ++axis) {
+                if (direction[axis] == 0.0) {
+                    if ((p0[axis] < 0.0) || (p0[axis] > upperBound[axis])) {
+                        return false;
+                    }
+                    continue;
+                }
+                double t0{(0.0 - p0[axis]) / direction[axis]};
+                double t1{(upperBound[axis] - p0[axis]) / direction[axis]};
+                if (t0 > t1) {
+                    std::swap(t0, t1);
+                }
+                tMin = std::max(tMin, t0);
+                tMax = std::min(tMax, t1);
+                if (tMin > tMax) {
+                    return false;
+                }
+            }
+
+            const std::array<double, 2U> start{p0};
+            p0 = {start[0U] + tMin * direction[0U], start[1U] + tMin * direction[1U]};
+            p1 = {start[0U] + tMax * direction[0U], start[1U] + tMax * direction[1U]};
+            return true;
+        }
 
         /**
          * @brief Callback function for evaluating the look-up table data for a specific 2D position.
