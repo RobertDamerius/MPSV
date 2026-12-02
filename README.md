@@ -4,7 +4,7 @@
   <img src="documentation/img/Logo.svg" alt="MPSV Logo" width="40%">
   <br><br>
   <!--<a href="https://github.com/RobertDamerius/MPSV/releases/latest"><img src="https://img.shields.io/github/v/release/RobertDamerius/MPSV?include_prereleases&label=release" alt="Latest release" /></a>-->
-  <a href="https://github.com/RobertDamerius/GenericTarget/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RobertDamerius/GenericTarget" alt="MIT License" /></a>
+  <a href="https://github.com/RobertDamerius/MPSV/blob/main/LICENSE"><img src="https://img.shields.io/github/license/RobertDamerius/MPSV" alt="MIT License" /></a>
   <a href="documentation/index.html"><img src="https://img.shields.io/badge/docs-offline%20HTML-blue" alt="Offline documentation" /></a>
 </div>
 
