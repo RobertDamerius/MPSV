@@ -16,10 +16,8 @@ namespace mpsv::planner {
 
 /**
  * @brief This class runs the online planner in a separate thread and continuously solves sequential planning problems (path + motion planning).
- * It solves motion planning problems for a future timepoint and merges the solution trajectory seamless with the previous solution. An overwritable
- * callback member function informs about new output data.
+ * It solves motion planning problems for a future timepoint and merges the solution trajectory seamless with the previous solution.
  * @note Calls to @ref Start, @ref Stop and @ref SetInput must not run concurrently.
- * @note A derived class whose callback accesses derived members must call @ref Stop from its destructor before those members are destroyed.
  */
 class AsyncOnlinePlanner {
     public:
@@ -142,14 +140,6 @@ class AsyncOnlinePlanner {
             return result;
         }
 
-    protected:
-        /**
-         * @brief This function is called from inside the worker thread of the planner, if a planning problem has been solved and new
-         * output data is available. The actual data is obtained via @ref GetOutput.
-         * @note Do not call @ref Start, @ref Stop or @ref SetInput from this callback.
-         */
-        virtual void CallbackNewOutputAvailable() {}
-
     private:
         mpsv::runtime::WorkerThread m_workerThread;                  // The internal worker thread.
         mpsv::planner::OnlinePlanner m_onlinePlanner;                // The online sequential planner.
@@ -197,7 +187,6 @@ class AsyncOnlinePlanner {
             }
             dataOut.MoveTo(m_dataOut);
             static_cast<void>(::pthread_mutex_unlock(&m_mtxData));
-            CallbackNewOutputAvailable();
         }
 };
 
