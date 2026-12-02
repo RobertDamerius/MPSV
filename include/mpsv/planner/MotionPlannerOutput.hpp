@@ -37,8 +37,9 @@ class MotionPlannerOutput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details Scalar fields are copied and the path and trajectory vectors are swapped. This object remains valid, but its vectors become the destination's previous vectors.
          */
         void MoveTo(mpsv::planner::MotionPlannerOutput& dst) noexcept {
             dst.goalReached = goalReached;

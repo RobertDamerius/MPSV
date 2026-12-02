@@ -26,8 +26,9 @@ class AsyncOnlinePlannerOutput: public mpsv::planner::OnlinePlannerOutput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details The base output's data is transferred as documented there; threadState is copied.
          */
         void MoveTo(mpsv::planner::AsyncOnlinePlannerOutput& dst) noexcept {
             mpsv::planner::OnlinePlannerOutput::MoveTo(dst);

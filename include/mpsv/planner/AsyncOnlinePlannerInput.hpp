@@ -26,8 +26,9 @@ class AsyncOnlinePlannerInput: public mpsv::planner::OnlinePlannerInput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details The base input's fields are transferred as documented there; enable and reset are copied.
          */
         void MoveTo(mpsv::planner::AsyncOnlinePlannerInput& dst) noexcept {
             mpsv::planner::OnlinePlannerInput::MoveTo(dst);

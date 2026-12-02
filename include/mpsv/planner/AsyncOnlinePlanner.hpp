@@ -102,8 +102,8 @@ class AsyncOnlinePlanner {
 
         /**
          * @brief Set new input and parameter data for the asynchronous online planner.
-         * @param[in] input The new input data to be set. This data is moved to the internal data and is undefined after this call!
-         * @param[in] parameter The new parameter data to be set. This data is moved to the internal data and is undefined after this call!
+         * @param[in] input The new input data to be set. Scalar fields are copied and container members are swapped with internal storage; after the call, containers hold the previous internal data.
+         * @param[in] parameter The new parameter data to be set. Parameter values are copied and selected containers are swapped with internal storage; after the call, those containers hold the previous internal data.
          * @details The worker thread is suspended or resumed depending on the enable-flag of the input.
          * @note The timestamp of the input data is used as time source for online trajectory calculation. The output timestamp relates to this time source.
          * @note The static obstacles used for planning always relate to the latest input data.

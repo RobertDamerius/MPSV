@@ -51,8 +51,9 @@ class OnlinePlannerParameterSet {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details Parameter values are copied, while skeletal points and vehicle shapes are swapped. This object remains valid, but those containers become the destination's previous containers.
          */
         void MoveTo(mpsv::planner::OnlinePlannerParameterSet& dst) noexcept {
             dst.sequentialPlanner.costMap = sequentialPlanner.costMap;

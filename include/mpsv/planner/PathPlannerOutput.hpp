@@ -33,8 +33,9 @@ class PathPlannerOutput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[inout] dst The destination object to which to move the data of this object.
+         * @details Scalar fields are copied and the path vector is swapped. This object remains valid, but its path becomes the destination's previous path.
          */
         void MoveTo(mpsv::planner::PathPlannerOutput& dst) noexcept {
             dst.goalReached = goalReached;

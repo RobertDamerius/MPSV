@@ -59,8 +59,9 @@ class OnlinePlannerOutput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details Scalar fields are copied and the trajectory, path, and reference-path vectors are swapped. This object remains valid, but its vectors become the destination's previous vectors.
          */
         void MoveTo(mpsv::planner::OnlinePlannerOutput& dst) noexcept {
             dst.timestamp = timestamp;

@@ -92,8 +92,9 @@ class OnlinePlannerInput {
         }
 
         /**
-         * @brief Move the data of this object to another object.
+         * @brief Transfer this object's data to another object.
          * @param[in] dst The destination object to which to move the data of this object.
+         * @details Scalar and fixed-size fields are copied; the static-obstacle vector is swapped. This object remains valid, but its vector becomes the destination's previous vector.
          */
         void MoveTo(mpsv::planner::OnlinePlannerInput& dst) noexcept {
             dst.timestamp = timestamp;
