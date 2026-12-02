@@ -66,7 +66,7 @@ inline mpsv::planner::MotionPlannerParameterSet GetParameterSet() {
  */
 inline mpsv::planner::MotionPlannerInput GetInput() {
     mpsv::planner::MotionPlannerInput dataIn;
-    dataIn.initialStateAndInput = {-56.8924, -29.7461, 0.4302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    dataIn.initialStateAndInput = {-56.8924, -29.7461, 0.4302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
     dataIn.originOldToNew = {0.0, 0.0};
     dataIn.initialPath.clear();
     dataIn.initialPath.push_back({-56.8924, -29.7461, 0.4302});

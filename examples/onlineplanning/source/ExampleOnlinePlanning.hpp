@@ -80,7 +80,7 @@ inline mpsv::planner::OnlinePlannerParameterSet GetParameterSet() {
 inline mpsv::planner::OnlinePlannerInput GetInput(double timestamp) {
     mpsv::planner::OnlinePlannerInput dataIn;
     dataIn.timestamp             = timestamp;
-    dataIn.initialStateAndInput  = {-56.8924, -29.7461, 0.4302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    dataIn.initialStateAndInput  = {-56.8924, -29.7461, 0.4302, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
     dataIn.finalPose             = {54.4740, -8.8271, -0.1608};
     dataIn.originLLA             = {0.0, 0.0, 0.0};
     dataIn.samplingBoxCenterPose = {-1.2092, -19.2866, 0.1857};
