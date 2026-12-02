@@ -71,26 +71,24 @@ enum class error_code : std::uint8_t {
     PARAM_ONLINEPLANNER_ADDITIONAL_TRAJECTORY_DURATION    = 53U,   // additionalTrajectoryDuration is not finite or not positive.
     PARAM_ONLINEPLANNER_TIME_KEEP_PAST_TRAJECTORY         = 54U,   // timeKeepPastTrajectory is not finite or negative.
     PARAM_ONLINEPLANNER_NUM_SIMULATION_STEPS              = 55U,   // The number of simulation steps is too high: either planning time is too high and/or sampletime is too low.
-    PARAM_ASYNCPLANNER_TIMESTAMP                          = 56U,   // timestamp is not finite.
-    PARAM_ASYNCPLANNER_TIMEOUT_INPUT                      = 57U,   // timeoutInput is not finite.
 
     // path planner
-    PATHPLANNER_INITIAL_POSE_COLLISION                    = 58U,   // The initial pose of the path planner collides with static obstacles.
-    PATHPLANNER_OUT_OF_NODES                              = 59U,   // The path planner has run out of nodes and cannot sample new nodes anymore.
+    PATHPLANNER_INITIAL_POSE_COLLISION                    = 56U,   // The initial pose of the path planner collides with static obstacles.
+    PATHPLANNER_OUT_OF_NODES                              = 57U,   // The path planner has run out of nodes and cannot sample new nodes anymore.
 
     // motion planner
-    MOTIONPLANNER_INITIAL_POSE_COLLISION                  = 60U,   // The initial pose of the motion planner collides with static obstacles.
-    MOTIONPLANNER_OUT_OF_NODES                            = 61U,   // The motion planner has run out of nodes and cannot sample new nodes anymore.
-    MOTIONPLANNER_INFEASIBLE_TRAJECTORY                   = 62U,   // The final motion planner trajectory is dynamically infeasible.
+    MOTIONPLANNER_INITIAL_POSE_COLLISION                  = 58U,   // The initial pose of the motion planner collides with static obstacles.
+    MOTIONPLANNER_OUT_OF_NODES                            = 59U,   // The motion planner has run out of nodes and cannot sample new nodes anymore.
+    MOTIONPLANNER_INFEASIBLE_TRAJECTORY                   = 60U,   // The final motion planner trajectory is dynamically infeasible.
 
     // sequential planner
-    SEQUENTIALPLANNER_INCOMPLETE_MOTION                   = 63U,   // The motion planner has not been executed either due to a requested interrupt or because the path planner failed. The motion planner output is empty.
+    SEQUENTIALPLANNER_INCOMPLETE_MOTION                   = 61U,   // The motion planner has not been executed either due to a requested interrupt or because the path planner failed. The motion planner output is empty.
 
     // online planner
-    ONLINEPLANNER_TIMESTAMP_NOT_INCREASING                = 64U,   // timestamp is not greater than the previous input timestamp for solving sequential problems.
+    ONLINEPLANNER_TIMESTAMP_NOT_INCREASING                = 62U,   // timestamp is not greater than the previous input timestamp for solving sequential problems.
 
     // asynchronous online planner
-    ASYNCONLINEPLANNER_OUTPUT_NOT_AVAILABLE               = 65U    // The output does not contain a planning result yet.
+    ASYNCONLINEPLANNER_OUTPUT_NOT_AVAILABLE               = 63U    // The output does not contain a planning result yet.
 };
 
 
