@@ -11,7 +11,7 @@
    version="1.1"
    id="svg11"
    sodipodi:docname="PlanningLevels.svg"
-   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns="http://www.w3.org/2000/svg"
@@ -61,13 +61,13 @@
    inkscape:pagecheckerboard="0"
    inkscape:deskcolor="#505050"
    inkscape:document-units="in"
-   inkscape:zoom="2.4864603"
-   inkscape:cx="162.88215"
-   inkscape:cy="57.310387"
-   inkscape:window-width="1920"
-   inkscape:window-height="998"
-   inkscape:window-x="0"
-   inkscape:window-y="0"
+   inkscape:zoom="4.9729206"
+   inkscape:cx="140.96344"
+   inkscape:cy="56.204396"
+   inkscape:window-width="3840"
+   inkscape:window-height="2126"
+   inkscape:window-x="3829"
+   inkscape:window-y="-11"
    inkscape:window-maximized="1"
    inkscape:current-layer="svg11" />
     <v:documentProperties
@@ -244,7 +244,7 @@
             <title
    id="title10">Tabelle.11</title>
             <desc
-   id="desc10">OnlinePlanner</desc>
+   id="desc10">RecedingHorizonPlanner</desc>
             <v:textBlock
    v:margins="rect(4,4,4,4)"
    v:tabSpace="42.5197" />
@@ -261,7 +261,7 @@
    class="st5"
    id="rect10" />
             <text
-   x="68.860001"
+   x="43.396889"
    y="102.67"
    class="st8"
    v:langID="1031"
@@ -269,7 +269,7 @@
    style="fill:#3a3a9a;fill-opacity:1"><v:paragraph
      v:horizAlign="1" /><v:tabList /><tspan
      style="fill:#d9d9f2;fill-opacity:1"
-     id="tspan18">OnlinePlanner</tspan></text>        </g><g
+     id="tspan18">RecedingHorizonPlanner</tspan></text>        </g><g
    id="shape13-23"
    v:mID="13"
    v:groupContext="shape"
@@ -277,7 +277,7 @@
             <title
    id="title11">Tabelle.13</title>
             <desc
-   id="desc11">AsyncOnlinePlanner</desc>
+   id="desc11">AsyncRecedingHorizonPlanner</desc>
             <v:textBlock
    v:margins="rect(4,4,4,4)"
    v:tabSpace="42.5197" />
@@ -294,7 +294,7 @@
    class="st5"
    id="rect11" />
             <text
-   x="53.849998"
+   x="28.665396"
    y="102.67"
    class="st9"
    v:langID="1031"
@@ -302,5 +302,5 @@
    style="fill:#4b167e;fill-opacity:1"><v:paragraph
      v:horizAlign="1" /><v:tabList /><tspan
      style="fill:#e6d3f8;fill-opacity:1"
-     id="tspan17">AsyncOnlinePlanner</tspan></text>        </g>
+     id="tspan17">AsyncRecedingHorizonPlanner</tspan></text>        </g>
 </svg>

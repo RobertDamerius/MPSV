@@ -119,14 +119,14 @@ examples:
 	@echo "Building sequentialplanning"
 	@make -j8 --no-print-directory example=sequentialplanning
 	@echo ""
-	@echo "Building onlineplanning"
-	@make -j8 --no-print-directory example=onlineplanning
+	@echo "Building recedinghorizonplanning"
+	@make -j8 --no-print-directory example=recedinghorizonplanning
 	@echo ""
-	@echo "Building asynconlineplanning"
-	@make -j8 --no-print-directory example=asynconlineplanning
+	@echo "Building asyncrecedinghorizonplanning"
+	@make -j8 --no-print-directory example=asyncrecedinghorizonplanning
 	@echo ""
-	@echo "Building asynconlineplanning2"
-	@make -j8 --no-print-directory example=asynconlineplanning2
+	@echo "Building asyncrecedinghorizonplanning2"
+	@make -j8 --no-print-directory example=asyncrecedinghorizonplanning2
 
 clean:
 	@$(RM) $(DIRECTORY_BUILD)

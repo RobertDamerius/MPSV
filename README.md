@@ -115,28 +115,28 @@ constexpr double maxComputationTimeMotion = 1.0;
 planner.Solve(dataOut, dataIn, parameter, maxComputationTimePath, maxComputationTimeMotion);
 ```
 
-### ✨ OnlinePlanner
+### ✨ RecedingHorizonPlanner
 
-- continuously solve sequential planning problems
+- continuously solves sequential planning problems
 - solves motion planning problems for a future timepoint
-- merges solution trajectory seamless with a previous solution
+- seamlessly merges the solution trajectory with the previous solution
 
 ```cpp
-mpsv::planner::OnlinePlanner planner;
+mpsv::planner::RecedingHorizonPlanner planner;
 
 for(...){
-    mpsv::planner::OnlinePlannerInput dataIn = GetInput();
-    mpsv::planner::OnlinePlannerParameterSet parameter = GetParameter();
-    mpsv::planner::OnlinePlannerOutput dataOut;
+    mpsv::planner::RecedingHorizonPlannerInput dataIn = GetInput();
+    mpsv::planner::RecedingHorizonPlannerParameterSet parameter = GetParameter();
+    mpsv::planner::RecedingHorizonPlannerOutput dataOut;
 
     planner.Solve(dataOut, dataIn, parameter);
 }
 ```
 
-### ✨ AsyncOnlinePlanner
+### ✨ AsyncRecedingHorizonPlanner
 
-- run the online planner in a separate thread
-- results are obtained via polling or callback
+- run the receding-horizon planner in a separate thread
+- results are obtained via polling
 
 ```cpp
 constexpr std::int16_t pathMaxNumNodes      = 200;
@@ -149,13 +149,13 @@ constexpr std::int32_t ompNumThreads        = -1; // ignore
 constexpr std::int32_t ompDynamic           = -1; // ignore
 std::vector<std::int32_t> cpuCoreIDs        = {}; // ignore
 
-mpsv::planner::AsyncOnlinePlanner planner;
+mpsv::planner::AsyncRecedingHorizonPlanner planner;
 planner.Start(pathMaxNumNodes, pathMaxNumSamples, motionMaxNumNodes, motionMaxNumSamples, maxNumCells, threadPriority, ompNumThreads, ompDynamic, cpuCoreIDs);
 
 for(...){
-    mpsv::planner::AsyncOnlinePlannerInput dataIn = GetInput();
-    mpsv::planner::AsyncOnlinePlannerParameterSet parameter = GetParameter();
-    mpsv::planner::AsyncOnlinePlannerOutput dataOut;
+    mpsv::planner::AsyncRecedingHorizonPlannerInput dataIn = GetInput();
+    mpsv::planner::AsyncRecedingHorizonPlannerParameterSet parameter = GetParameter();
+    mpsv::planner::AsyncRecedingHorizonPlannerOutput dataOut;
 
     planner.SetInput(dataIn, parameter);
     planner.GetOutput(dataOut);
@@ -186,7 +186,7 @@ make examples
 ## 🧩 MATLAB/Simulink Support
 
 A MATLAB/Simulink toolbox exists that allows you to run the planner in Simulink.
-Only the *PathPlanner* and the *AsyncOnlinePlanner* are currently implemented.
+Only the *PathPlanner* and the *AsyncRecedingHorizonPlanner* are currently implemented.
 To use the toolbox, open the [matlab/MPSV.prj](matlab/MPSV.prj) project file or add it as reference project to an existing MATLAB project.
 Run `mpsv.BuildDrivers()` once to build all driver blocks of the simulink library.
 All blocks support C++ code generation.

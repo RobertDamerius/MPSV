@@ -46,10 +46,10 @@
 #include <mpsv/math/WGS84.hpp>
 
 /* Planner */
-#include <mpsv/planner/AsyncOnlinePlanner.hpp>
-#include <mpsv/planner/AsyncOnlinePlannerInput.hpp>
-#include <mpsv/planner/AsyncOnlinePlannerOutput.hpp>
-#include <mpsv/planner/AsyncOnlinePlannerParameterSet.hpp>
+#include <mpsv/planner/AsyncRecedingHorizonPlanner.hpp>
+#include <mpsv/planner/AsyncRecedingHorizonPlannerInput.hpp>
+#include <mpsv/planner/AsyncRecedingHorizonPlannerOutput.hpp>
+#include <mpsv/planner/AsyncRecedingHorizonPlannerParameterSet.hpp>
 #include <mpsv/planner/MotionPlanner.hpp>
 #include <mpsv/planner/MotionPlannerInput.hpp>
 #include <mpsv/planner/MotionPlannerOutput.hpp>
@@ -60,10 +60,10 @@
 #include <mpsv/planner/PathPlannerInput.hpp>
 #include <mpsv/planner/PathPlannerOutput.hpp>
 #include <mpsv/planner/PathPlannerParameterSet.hpp>
-#include <mpsv/planner/OnlinePlanner.hpp>
-#include <mpsv/planner/OnlinePlannerInput.hpp>
-#include <mpsv/planner/OnlinePlannerOutput.hpp>
-#include <mpsv/planner/OnlinePlannerParameterSet.hpp>
+#include <mpsv/planner/RecedingHorizonPlanner.hpp>
+#include <mpsv/planner/RecedingHorizonPlannerInput.hpp>
+#include <mpsv/planner/RecedingHorizonPlannerOutput.hpp>
+#include <mpsv/planner/RecedingHorizonPlannerParameterSet.hpp>
 #include <mpsv/planner/SequentialPlanner.hpp>
 #include <mpsv/planner/SequentialPlannerInput.hpp>
 #include <mpsv/planner/SequentialPlannerOutput.hpp>

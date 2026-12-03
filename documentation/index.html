@@ -41,11 +41,11 @@
   <li><a class="nav-link" href="library_pathplannerinput.html">Default PathPlanner Input Bus</a></li>
   <li><a class="nav-link" href="library_pathplannerparameter.html">Default PathPlanner Parameter Bus</a></li>
   <li><a class="nav-link" href="library_pathplanneroutput.html">Default PathPlanner Output Bus</a></li>
-  <li><a class="nav-link" href="library_asynconlineplanner.html">AsyncOnlinePlanner</a></li>
-  <li><a class="nav-link" href="library_asynconlineplannerinput.html">Default AsyncOnlinePlanner Input Bus</a></li>
-  <li><a class="nav-link" href="library_asynconlineplannerparameter.html">Default AsyncOnlinePlanner Parameter Bus</a></li>
-  <li><a class="nav-link" href="library_asynconlineplanneroutput.html">Default AsyncOnlinePlanner Output Bus</a></li>
-  <li><a class="nav-link" href="library_autotuneasynconlineplanner.html">AutoTune AsyncOnlinePlanner</a></li>
+  <li><a class="nav-link" href="library_asyncrecedinghorizonplanner.html">AsyncRecedingHorizonPlanner</a></li>
+  <li><a class="nav-link" href="library_asyncrecedinghorizonplannerinput.html">Default AsyncRecedingHorizonPlanner Input Bus</a></li>
+  <li><a class="nav-link" href="library_asyncrecedinghorizonplannerparameter.html">Default AsyncRecedingHorizonPlanner Parameter Bus</a></li>
+  <li><a class="nav-link" href="library_asyncrecedinghorizonplanneroutput.html">Default AsyncRecedingHorizonPlanner Output Bus</a></li>
+  <li><a class="nav-link" href="library_autotuneasyncrecedinghorizonplanner.html">AutoTune AsyncRecedingHorizonPlanner</a></li>
   <li><a class="nav-link" href="library_selectcurrentpointontrajectory.html">Select Current Point On Trajectory</a></li>
 </ul>
 </nav>
@@ -78,7 +78,7 @@
 <h2>Planning Levels</h2>
 <p>The MPSV API is organized into several planning levels, as shown in the following figure.</p>
 <figure class="figure">
-  <img src="img/PlanningLevels.svg" alt="Nested planning levels: PathPlanner and MotionPlanner inside SequentialPlanner, which is inside OnlinePlanner, which is inside AsyncOnlinePlanner">
+  <img src="img/PlanningLevels.svg" alt="Nested planning levels: PathPlanner and MotionPlanner inside SequentialPlanner, which is inside RecedingHorizonPlanner, which is inside AsyncRecedingHorizonPlanner">
   <figcaption>The planning levels of the MPSV API and their nesting.</figcaption>
 </figure>
 
@@ -102,26 +102,26 @@
   <li>The path found by the path planner is used as guidance for the motion planner.</li>
 </ul>
 
-<h3>OnlinePlanner</h3>
+<h3>RecedingHorizonPlanner</h3>
 <ul>
   <li>Continuously solves sequential planning problems for a future time point.</li>
   <li>Seamlessly merges the new solution trajectory with the previous solution.</li>
 </ul>
 
-<h3>AsyncOnlinePlanner</h3>
+<h3>AsyncRecedingHorizonPlanner</h3>
 <ul>
-  <li>Runs the online planner in a separate thread.</li>
-  <li>Results are obtained via polling or a callback.</li>
+  <li>Runs the receding-horizon planner in a separate thread.</li>
+  <li>Results are obtained via polling.</li>
 </ul>
 
 <h2>Simulink Library</h2>
 <p>The MPSV Simulink library provides the following blocks:</p>
 <ul>
   <li><a href="library_pathplanner.html">PathPlanner</a> &mdash; solves the path planning problem.</li>
-  <li><a href="library_asynconlineplanner.html">AsyncOnlinePlanner</a> &mdash; solves the online sequential
+  <li><a href="library_asyncrecedinghorizonplanner.html">AsyncRecedingHorizonPlanner</a> &mdash; solves the receding-horizon sequential
   motion planning problem in a separate thread.</li>
-  <li><a href="library_autotuneasynconlineplanner.html">AutoTune AsyncOnlinePlanner</a> &mdash; calculates all
-  tuning parameters for the AsyncOnlinePlanner from the vehicle parameters and one intuitive tuning parameter.</li>
+  <li><a href="library_autotuneasyncrecedinghorizonplanner.html">AutoTune AsyncRecedingHorizonPlanner</a> &mdash; calculates all
+  tuning parameters for the AsyncRecedingHorizonPlanner from the vehicle parameters and one intuitive tuning parameter.</li>
   <li><a href="library_selectcurrentpointontrajectory.html">Select Current Point On Trajectory</a> &mdash;
   selects the current point on a given trajectory for a given time point.</li>
 </ul>

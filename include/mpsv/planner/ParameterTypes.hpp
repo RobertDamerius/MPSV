@@ -602,9 +602,9 @@ class ParameterMotionPlanner {
 
 
 /**
- * @brief Parameter for the online planner.
+ * @brief Parameter for the receding-horizon planner.
  */
-class ParameterOnlinePlanner {
+class ParameterRecedingHorizonPlanner {
     public:
         double maxComputationTimePathOnReset{0.1};     // Maximum computation time in seconds for path planning after a reset.
         double maxComputationTimeMotionOnReset{0.2};   // Maximum computation time in seconds for motion planning after a reset.
@@ -615,7 +615,7 @@ class ParameterOnlinePlanner {
         double timeKeepPastTrajectory{1.0};            // Time in seconds to keep from a past trajectory. The past data of the previous trajectory is inserted at the beginning of a new solution. Inserting past data helps to handle imperfect time synchronization between this trajectory generator and the user of the trajectory data.
 
         /**
-         * @brief Clear the online planner parameters and set default values.
+         * @brief Clear the receding-horizon planner parameters and set default values.
          */
         void Clear() noexcept {
             maxComputationTimePathOnReset   = 0.1;
@@ -633,25 +633,25 @@ class ParameterOnlinePlanner {
          */
         [[nodiscard]] error_code IsValid() const noexcept {
             if (!(std::isfinite(maxComputationTimePathOnReset) && (maxComputationTimePathOnReset > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_MAX_COMPUTATION_TIME_PATH_RESET;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_MAX_COMPUTATION_TIME_PATH_RESET;
             }
             if (!(std::isfinite(maxComputationTimeMotionOnReset) && (maxComputationTimeMotionOnReset > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_MAX_COMPUTATION_TIME_MOTION_RESET;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_MAX_COMPUTATION_TIME_MOTION_RESET;
             }
             if (!(std::isfinite(maxComputationTimePath) && (maxComputationTimePath > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_MAX_COMPUTATION_TIME_PATH;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_MAX_COMPUTATION_TIME_PATH;
             }
             if (!(std::isfinite(maxComputationTimeMotion) && (maxComputationTimeMotion > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_MAX_COMPUTATION_TIME_MOTION;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_MAX_COMPUTATION_TIME_MOTION;
             }
             if (!(std::isfinite(additionalAheadPlanningTime) && (additionalAheadPlanningTime > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_ADDITIONAL_AHEAD_PLANNING_TIME;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_ADDITIONAL_AHEAD_PLANNING_TIME;
             }
             if (!(std::isfinite(additionalTrajectoryDuration) && (additionalTrajectoryDuration > 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_ADDITIONAL_TRAJECTORY_DURATION;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_ADDITIONAL_TRAJECTORY_DURATION;
             }
             if (!(std::isfinite(timeKeepPastTrajectory) && (timeKeepPastTrajectory >= 0.0))) {
-                return error_code::PARAM_ONLINEPLANNER_TIME_KEEP_PAST_TRAJECTORY;
+                return error_code::PARAM_RECEDINGHORIZONPLANNER_TIME_KEEP_PAST_TRAJECTORY;
             }
             return error_code::NONE;
         }

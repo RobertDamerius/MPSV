@@ -2,12 +2,12 @@
 
 This directory contains several C++ examples that show how to use the different planning levels of MPSV.
 
-| App                  | Description                                                                                                    |
-| :------------------- | :------------------------------------------------------------------------------------------------------------- |
-| benchmark            | runs several test functions and algorithms of MPSV and measures execution times                                |
-| pathplanning         | solves one path planning problem for a limited execution time                                                  |
-| motionplanning       | solves one motion planning problem for a limited execution time                                                |
-| sequentialplanning   | runs the sequential planner (path and motion planner) for a limited execution time                             |
-| onlineplanning       | solves several sequential planning problems in a loop                                                          |
-| asynconlineplanning  | solves one asynchronous planning problem in a separate thread and polls for results                            |
-| asynconlineplanning2 | solves online planning problems for 120 seconds and writes results to a file                                   |
+| App                           | Description                                                                            |
+| :---------------------------- | :------------------------------------------------------------------------------------- |
+| benchmark                     | runs several test functions and algorithms of MPSV and measures execution times        |
+| pathplanning                  | solves one path planning problem for a limited execution time                          |
+| motionplanning                | solves one motion planning problem for a limited execution time                        |
+| sequentialplanning            | runs the sequential planner (path and motion planner) for a limited execution time     |
+| recedinghorizonplanning       | solves several sequential planning problems in a loop                                  |
+| asyncrecedinghorizonplanning  | solves one asynchronous planning problem in a separate thread and polls for results    |
+| asyncrecedinghorizonplanning2 | solves receding-horizon planning problems for 120 seconds and writes results to a file |
