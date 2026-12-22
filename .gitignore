@@ -16,9 +16,6 @@ examples/recedinghorizonplanning/recedinghorizonplanning
 examples/recedinghorizonplanning/recedinghorizonplanning.exe
 examples/asyncrecedinghorizonplanning/asyncrecedinghorizonplanning
 examples/asyncrecedinghorizonplanning/asyncrecedinghorizonplanning.exe
-examples/asyncrecedinghorizonplanning2/asyncrecedinghorizonplanning2
-examples/asyncrecedinghorizonplanning2/asyncrecedinghorizonplanning2.exe
-examples/asyncrecedinghorizonplanning2/data*
 slprj
 matlab/cache
 *_sfun.mexa64

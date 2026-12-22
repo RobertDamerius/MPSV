@@ -124,9 +124,6 @@ examples:
 	@echo ""
 	@echo "Building asyncrecedinghorizonplanning"
 	@make -j8 --no-print-directory example=asyncrecedinghorizonplanning
-	@echo ""
-	@echo "Building asyncrecedinghorizonplanning2"
-	@make -j8 --no-print-directory example=asyncrecedinghorizonplanning2
 
 clean:
 	@$(RM) $(DIRECTORY_BUILD)
