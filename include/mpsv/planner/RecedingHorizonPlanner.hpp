@@ -46,7 +46,7 @@ class RecedingHorizonPlanner {
          * @param[out] dataOut The output data containing the results.
          * @param[inout] dataIn Input data containing the scene data (time, initial state, final pose, obstacles). When solving sequential planning problems, the timestamp must be strictly greater than the previous input timestamp. The data, e.g. static obstacles, may be modified by this member function.
          * @param[in] parameter The parameter set to use for this solve operation.
-         * @param[in] reset If true, reset the planner and solve based on the initial state by optionally predicting the initial state by the expected computation time. The default value is false
+         * @param[in] reset If true, reset the planner and solve based on the initial state by optionally predicting the initial state by the expected computation time. The default value is false.
          * @details A solution trajectory is saved to the internal @ref m_state of this planner. The next solve operation selects the initial state for the planning
          * problem on a future timepoint of the latest solution trajectory. If this is not possible, a reset is done internally and the planner falls back using the
          * initial state given in the input data. The output indicates, whether a reset has been performed or not.

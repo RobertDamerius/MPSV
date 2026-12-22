@@ -479,9 +479,6 @@ void Benchmark::PrintSystemInfo() {
     printf("release:                  %s\n", info.release);
     printf("version:                  %s\n", info.version);
     printf("machine:                  %s\n", info.machine);
-    #ifdef __USE_GNU
-    printf("domainname:               %s\n", info.domainname);
-    #endif
     #elif _WIN32
     OSVERSIONINFO osvi;
     ZeroMemory(&osvi, sizeof(OSVERSIONINFO));
