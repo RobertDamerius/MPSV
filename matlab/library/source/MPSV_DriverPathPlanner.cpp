@@ -1,6 +1,6 @@
 #include <MPSV_DriverPathPlanner.hpp>
 #include <MPSV_WrapperPathPlanner.hpp>
-#include <memory>
+#include <cstring>
 
 
 void MPSV_PathPlannerInitialize(void** const workVector, const std::int16_t maxNumNodes, const std::uint32_t maxNumSamples, const std::uint32_t maxNumCells) {
@@ -26,7 +26,9 @@ void MPSV_PathPlannerStep(void* const workVector, std::uint8_t* const serialized
         return;
     }
     MPSV_WrapperPathPlanner* const wrapper{static_cast<MPSV_WrapperPathPlanner*>(workVector)};
-    const serialization_path_planner_input* const in = std::start_lifetime_as<serialization_path_planner_input>(serializedDataIn);
-    serialization_path_planner_output* const out = std::start_lifetime_as<serialization_path_planner_output>(serializedDataOut);
-    wrapper->Step(out, in);
+    serialization_path_planner_input in{};
+    std::memcpy(&in, serializedDataIn, sizeof(in));
+    serialization_path_planner_output out{};
+    wrapper->Step(&out, &in);
+    std::memcpy(serializedDataOut, &out, sizeof(out));
 }

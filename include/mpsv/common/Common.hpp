@@ -6,6 +6,7 @@
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 #include <iostream>
 #include <cstdint>
+#include <cstddef>
 #include <fstream>
 #include <string>
 #include <array>
@@ -22,8 +23,12 @@
 #include <type_traits>
 #include <tuple>
 #include <thread>
+#include <omp.h>
 #include <pthread.h>
+#include <sched.h>
 #include <string_view>
+#include <utility>
+#include <new>
 #if defined(_WIN32)
 #include <mutex>
 #include <condition_variable>

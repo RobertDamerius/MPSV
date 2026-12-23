@@ -80,7 +80,7 @@
     <tbody>
       <tr><td><code>timestamp</code></td><td><code>double</code></td><td>Monotonically increasing timestamp in seconds (arbitrary time origin defined by the user) indicating the initial time point of the trajectory.</td></tr>
       <tr><td><code>errorCode</code></td><td><code>uint8</code></td><td>An <a href="error_codes.html">error code</a> indicating a planner error.</td></tr>
-      <tr><td><code>threadState</code></td><td><code>uint8</code></td><td>State of the planning thread (0: offline, 1: standby, 2: running).</td></tr>
+      <tr><td><code>isSolving</code></td><td><code>uint8</code></td><td>State of the worker thread (0: idle, 1: running).</td></tr>
       <tr><td><code>performedReset</code></td><td><code>bool</code></td><td>True if a reset has been performed, false otherwise.</td></tr>
       <tr><td><code>trajectoryTruncated</code></td><td><code>bool</code></td><td>True if the trajectory was truncated to fit the output buffer.</td></tr>
       <tr><td><code>originLLA</code></td><td><code>double [3]</code></td><td>Geographical origin to which this output belongs, given as <code>{lat, lon, alt}</code>.</td></tr>

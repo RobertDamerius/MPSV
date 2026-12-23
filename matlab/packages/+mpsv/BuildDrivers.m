@@ -64,11 +64,11 @@ function BuildDrivers(generateSimulinkBlocks)
     fprintf('define driver: MPSVAsynchronousRecedingHorizonPlanner\n');
     def = legacy_code('initialize');
     def.SFunctionName           = 'SFunctionMPSVAsynchronousRecedingHorizonPlanner';
-    def.StartFcnSpec            = 'void MPSV_AsynchronousRecedingHorizonPlannerInitialize(void** work1, int16 p1, uint32 p2, int16 p3, uint32 p4, uint32 p5, int32 p6, int32 p7, int32 p8, int32 p9[], uint32 p10)';
+    def.StartFcnSpec            = 'void MPSV_AsynchronousRecedingHorizonPlannerInitialize(void** work1, int16 p1, uint32 p2, int16 p3, uint32 p4, uint32 p5, int32 p6, int32 p7, int32 p8[], uint32 p9)';
     def.TerminateFcnSpec        = 'void MPSV_AsynchronousRecedingHorizonPlannerTerminate(void* work1)';
-    def.OutputFcnSpec           = 'void MPSV_AsynchronousRecedingHorizonPlannerStep(void* work1, uint8 y1[52896], uint8 u1[64193], uint8 u2[1896])';
+    def.OutputFcnSpec           = 'void MPSV_AsynchronousRecedingHorizonPlannerStep(void* work1, uint8 y1[1], uint8 y2[52912], uint8 u1[130984])';
     def.HeaderFiles             = {'MPSV_DriverAsynchronousRecedingHorizonPlanner.hpp'};
-    def.SourceFiles             = {'MPSV_DriverAsynchronousRecedingHorizonPlanner.cpp','MPSV_WrapperAsynchronousRecedingHorizonPlanner.cpp'};
+    def.SourceFiles             = {'MPSV_DriverAsynchronousRecedingHorizonPlanner.cpp'};
     def.IncPaths                = {'code'};
     def.SrcPaths                = {'code'};
     def.LibPaths                = {''};

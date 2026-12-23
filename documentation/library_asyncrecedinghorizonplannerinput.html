@@ -79,7 +79,6 @@
     </thead>
     <tbody>
       <tr><td><code>timestamp</code></td><td><code>double</code></td><td>Monotonically increasing timestamp in seconds (arbitrary time origin defined by the user) indicating the initial time point corresponding to <code>initialStateAndInput</code>.</td></tr>
-      <tr><td><code>enable</code></td><td><code>bool</code></td><td>True if the asynchronous receding-horizon planner should be enabled, false if it should go into standby mode.</td></tr>
       <tr><td><code>reset</code></td><td><code>bool</code></td><td>True if the asynchronous receding-horizon planner should be reset. The reset is guaranteed to be performed before the next internal solve operation of the planner.</td></tr>
       <tr><td><code>originLLA</code></td><td><code>double [3]</code></td><td>Geographical origin to which this input belongs, given as <code>{lat, lon, alt}</code>.</td></tr>
       <tr><td><code>initialStateAndInput</code></td><td><code>double [12]</code></td><td>Initial state and input, given as <code>{x, y, psi, u, v, r, X, Y, N, Xc, Yc, Nc}</code>.</td></tr>

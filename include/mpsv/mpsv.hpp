@@ -21,10 +21,8 @@
 #include <mpsv/structures/LookUpTable2DVector.hpp>
 
 /* Runtime */
-#include <mpsv/runtime/Event.hpp>
 #include <mpsv/runtime/PerformanceCounter.hpp>
 #include <mpsv/runtime/Time.hpp>
-#include <mpsv/runtime/WorkerThread.hpp>
 
 /* Control */
 #include <mpsv/control/RegionOfAttraction.hpp>
@@ -49,7 +47,6 @@
 #include <mpsv/planner/AsyncRecedingHorizonPlanner.hpp>
 #include <mpsv/planner/AsyncRecedingHorizonPlannerInput.hpp>
 #include <mpsv/planner/AsyncRecedingHorizonPlannerOutput.hpp>
-#include <mpsv/planner/AsyncRecedingHorizonPlannerParameterSet.hpp>
 #include <mpsv/planner/MotionPlanner.hpp>
 #include <mpsv/planner/MotionPlannerInput.hpp>
 #include <mpsv/planner/MotionPlannerOutput.hpp>

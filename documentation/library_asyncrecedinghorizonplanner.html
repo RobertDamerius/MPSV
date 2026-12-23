@@ -106,7 +106,6 @@
       <tr><td><code>motionMaxNumNodes</code></td><td>Maximum number of nodes used in the tree (motion planner).</td></tr>
       <tr><td><code>motionMaxNumSamples</code></td><td>Maximum number of random samples generated in advance (motion planner).</td></tr>
       <tr><td><code>maxNumCells</code></td><td>Maximum number of cells in the cost map (LUT).</td></tr>
-      <tr><td><code>threadPriority</code></td><td>Priority assigned to the planner thread (1: low, 99: high).</td></tr>
       <tr><td><code>cpuCoreIDs</code></td><td>(Linux only) List of CPU cores on which the worker thread is eligible to run. Only IDs that are in range and available to the worker are used. Example: <code>[0,1,2,3]</code>. Default: <code>[]</code>.</td></tr>
       <tr><td><code>ompNumThreads</code></td><td>Number of threads used for parallel computing (OMP_NUM_THREADS). This value is applied only if it is greater than zero.</td></tr>
       <tr><td><code>ompDynamic</code></td><td>Greater than zero to enable dynamic adjustment of the number of threads for parallel computing (OMP_DYNAMIC), or zero to disable it. If this value is less than zero, the parameter is ignored.</td></tr>

@@ -32,7 +32,7 @@ For references, see [below](#-citation).
 
 ## 📦 Header-only Library (C++)
 
-The MPSV solver is implemented as a header-only C++ library and requires a G++ (>= 16) compiler with C++23 support.
+The MPSV solver is implemented as a header-only C++ library and requires a G++ compiler with C++23 support.
 Include the header as follows:
 
 ```cpp
@@ -135,8 +135,8 @@ for(...){
 
 ### ✨ AsyncRecedingHorizonPlanner
 
-- run the receding-horizon planner in a separate thread
-- results are obtained via polling
+- designed for execution in real-time systems
+- run the receding-horizon planner in a separate worker thread
 
 ```cpp
 constexpr std::int16_t pathMaxNumNodes      = 200;
@@ -144,24 +144,17 @@ constexpr std::uint32_t pathMaxNumSamples   = 1000000;
 constexpr std::int16_t motionMaxNumNodes    = 200;
 constexpr std::uint32_t motionMaxNumSamples = 1000000;
 constexpr std::uint32_t maxNumCells         = 4096 * 4096;
-constexpr std::int32_t threadPriority       = 20;
 constexpr std::int32_t ompNumThreads        = -1; // ignore
 constexpr std::int32_t ompDynamic           = -1; // ignore
 std::vector<std::int32_t> cpuCoreIDs        = {}; // ignore
 
-mpsv::planner::AsyncRecedingHorizonPlanner planner;
-planner.Start(pathMaxNumNodes, pathMaxNumSamples, motionMaxNumNodes, motionMaxNumSamples, maxNumCells, threadPriority, ompNumThreads, ompDynamic, cpuCoreIDs);
+mpsv::planner::AsyncRecedingHorizonPlanner planner(pathMaxNumNodes, pathMaxNumSamples, motionMaxNumNodes, motionMaxNumSamples, maxNumCells, ompNumThreads, ompDynamic, cpuCoreIDs);
 
 for(...){
     mpsv::planner::AsyncRecedingHorizonPlannerInput dataIn = GetInput();
-    mpsv::planner::AsyncRecedingHorizonPlannerParameterSet parameter = GetParameter();
-    mpsv::planner::AsyncRecedingHorizonPlannerOutput dataOut;
 
-    planner.SetInput(dataIn, parameter);
-    planner.GetOutput(dataOut);
+    const auto& dataOut = planner.Step(dataIn);
 }
-
-planner.Stop();
 ```
 
 ## 🛠️ Building Examples (C++)
